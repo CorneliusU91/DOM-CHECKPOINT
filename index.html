@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="SRC/output.css" />
+  </head>
+
+  <body>
+    <div class="grid grid-cols-2 gap-4 justify-items-center pb-5">
+      <div class="m-5">
+        <h1 class="text-4xl">ID CARD GENERATOR</h1>
+        <form
+          action="generate_id_card.php"
+          method="POST"
+          enctype="multipart/form-data"
+        >
+          <fieldset class="border p-3 mt-4 border-gray-300 rounded w-150">
+            <legend>Personal Details</legend>
+            <label for="fname">First Name:</label><br />
+            <input
+              class="border-1 w-130 rounded mt-1 h-8"
+              type="text"
+              id="fname"
+              name="First name"
+              required
+            /><br /><br />
+
+            <label for="lname">Last Name:</label><br />
+            <input
+              class="border-1 w-130 rounded mt-1 h-8"
+              type="text"
+              id="lname"
+              name="Last name"
+              required
+            /><br /><br />
+
+            <label for="Gender">Gender</label><br />
+            <select
+              class="border-1 w-130 rounded mt-1 h-8"
+              id="Gender"
+              name="Gender"
+              required
+            >
+              <option value="Male">Male</option>
+              <option value="Female">Female</option></select
+            ><br /><br />
+            <label for="Date">Date of Birth</label><br />
+            <input
+              class="border-1 w-130 rounded mt-1 h-8"
+              type="date"
+              id="Date"
+              name="Date of Birth"
+              required
+            /><br /><br />
+
+            <label for="Address">Home Address</label><br />
+            <input
+              class="border-1 w-130 rounded mt-1 h-8"
+              type="text"
+              id="Address"
+              name="Home Address"
+              required
+            /><br /><br />
+
+            <label for="Country">Country</label><br />
+            <select class="border-1 w-130 rounded mt-1 h-8" name="" id="Country" required>Country</select>
+            <br /><br />
+            <label for="tel">Telephone</label><br />
+            <input
+              class="border-1 w-130 rounded mt-1 h-8"
+              type="tel"
+              id="tel"
+              name="Telephone"
+              pattern="[0-9]{3}-[0-9]{4}-[0-9]{3}"
+              placeholder="810-2134-123"
+              required
+            /><br /><br />
+
+            <label for="photo">Upload Photo:</label><br />
+            <input
+              class="border-1 w-130 rounded mt-1 h-8"
+              type="file"
+              id="photo"
+              name="photo"
+              accept="image/*"
+              required
+            /><br /><br />
+
+            <div style="display: flex; justify-content: center">
+              <button
+                class="border-2 bg-gray-400 rounded w-80 h-10"
+                value="submit"
+              >
+                Generate Card
+              </button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <!--The Sample ID Generated-->
+
+      <div class="m-5 text-4xl"><h1>ID CARD SAMPLE</h1><br>
+        <div>
+          <img id="card_sample"
+            class="self-center"
+            src="SRC/id-card-sample.png"
+            alt="ID Card Sample"
+          />
+          <button id="save-card-btn" class="border-2 text-2xl bg-blue-400 text-cyan-50 p-2 rounded-3xl mt-6">Save Card</button>
+        </div>
+      </div>
+    </div>
+    <div>
+        <div class="m-5 text-3xl text-amber-700 text-center">
+            <h1 class="text-3xl">Generated Cards</h1>
+        </div>
+        <div class="grid grid-cols-3 gap-3 justify-items-center pb-5">
+            <div>
+                <canvas id="cardStoreCanvas" width="400" height="250" style="border:1px solid #000000;"></canvas>
+            </div>
+            <div>
+                <canvas id="cardStoreCanvas" width="400" height="250" style="border:1px solid #000000;"></canvas>
+            </div>
+            <div>
+                <canvas id="cardStoreCanvas" width="400" height="250" style="border:1px solid #000000;"></canvas>
+            </div>
+         </div>
+    <script src="script/main.js"></script>
+  </body>
+</html>
